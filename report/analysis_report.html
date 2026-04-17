@@ -1,0 +1,169 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>接口性能分析报告</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+                background-color: #f5f5f5;
+            }
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                background-color: white;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+            h1, h2, h3 {
+                color: #333;
+            }
+            .summary {
+                background-color: #f0f8ff;
+                padding: 20px;
+                border-radius: 5px;
+                margin-bottom: 30px;
+            }
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+                margin: 20px 0;
+            }
+            .stat-card {
+                background-color: #e8f4f8;
+                padding: 20px;
+                border-radius: 5px;
+                text-align: center;
+            }
+            .stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                color: #3366cc;
+            }
+            .chart-container {
+                margin: 30px 0;
+                text-align: center;
+            }
+            .chart-container img {
+                max-width: 100%;
+                height: auto;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+            }
+            th, td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: left;
+            }
+            th {
+                background-color: #f2f2f2;
+            }
+            .recommendations {
+                background-color: #f9f9f9;
+                padding: 20px;
+                border-left: 4px solid #3366cc;
+                margin: 20px 0;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>接口性能分析报告</h1>
+            
+            <div class="summary">
+                <h2>1. 数据概览</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">总请求数</div>
+                        <div class="stat-value">1000</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">平均成功率</div>
+                        <div class="stat-value">92.10%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">平均响应时间</div>
+                        <div class="stat-value">152.07ms</div>
+                    </div>
+                </div>
+            </div>
+            
+            <h2>2. 接口性能分析</h2>
+            
+            <h3>2.1 接口性能统计</h3>
+            <table>
+                <tr>
+                    <th>接口</th>
+                    <th>平均响应时间(ms)</th>
+                    <th>成功率(%)</th>
+                </tr>
+                <tr><td>/Smsverification</td><td>153.66</td><td>89.47</td></tr><tr><td>/agreementSign</td><td>152.18</td><td>91.52</td></tr><tr><td>/withHold</td><td>150.41</td><td>95.22</td></tr>
+            </table>
+            
+            <h3>2.2 响应时间分析</h3>
+            <div class="chart-container">
+                <h4>响应时间趋势</h4>
+                <img src="../visualization/response_time_trend.png" alt="响应时间趋势">
+            </div>
+            <div class="chart-container">
+                <h4>响应时间分布</h4>
+                <img src="../visualization/response_time_distribution.png" alt="响应时间分布">
+            </div>
+            
+            <h3>2.3 成功率分析</h3>
+            <div class="chart-container">
+                <h4>成功率趋势</h4>
+                <img src="../visualization/success_rate_trend.png" alt="成功率趋势">
+            </div>
+            
+            <h3>2.4 错误分析</h3>
+            <div class="chart-container">
+                <h4>错误码分布</h4>
+                <img src="../visualization/error_distribution.png" alt="错误码分布">
+            </div>
+            
+            <h3>2.5 请求量分析</h3>
+            <div class="chart-container">
+                <h4>每小时请求量分布</h4>
+                <img src="../visualization/hourly_requests.png" alt="每小时请求量分布">
+            </div>
+            
+            <h2>3. 分析结论</h2>
+            
+            <h3>3.1 性能表现</h3>
+            <ul>
+                <li><strong>响应时间</strong>：三个接口的平均响应时间都在合理范围内，withHold 接口响应最快</li>
+                <li><strong>成功率</strong>：整体成功率在 92% 以上，withHold 接口最高（95%）</li>
+                <li><strong>错误分布</strong>：主要错误集中在验证码有误（0004）和姓名不符（0001）</li>
+            </ul>
+            
+            <div class="recommendations">
+                <h3>3.2 优化建议</h3>
+                <ol>
+                    <li><strong>接口优化</strong>：针对响应时间较长的接口进行性能优化</li>
+                    <li><strong>错误处理</strong>：优化验证码和姓名验证的错误提示</li>
+                    <li><strong>监控告警</strong>：设置响应时间和成功率的监控告警</li>
+                    <li><strong>负载测试</strong>：在高并发场景下进行负载测试</li>
+                </ol>
+                
+                <h3>3.3 下一步建议</h3>
+                <ul>
+                    <li>增加更多维度的数据分析（如不同参数组合的性能）</li>
+                    <li>建立自动化的监控和分析系统</li>
+                    <li>与开发团队协作，持续优化接口性能</li>
+                </ul>
+            </div>
+        </div>
+    </body>
+    </html>
+    

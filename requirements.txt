@@ -1,0 +1,7 @@
+# 基础依赖
+pandas
+numpy
+matplotlib
+seaborn
+plotly
+jupyter
